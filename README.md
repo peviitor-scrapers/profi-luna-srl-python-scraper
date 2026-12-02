@@ -10,6 +10,10 @@ Sursa: API-ul public [ANOFM](https://mediere.anofm.ro/) (`vw_public_job_posting`
 Repo dedicat deoarece runnerul central nu livrează joburile acestei firme în API
 (`/v1/scraper/jobs/?cif=43842746` -> 404 la data verificării, 30.11.2026).
 
+La fiecare rulare cu `--upload`, joburile publicate anterior din aceeași sursă care
+nu mai apar în listarea curentă (sau al căror URL răspunde 404/410) sunt șterse
+prin `DELETE /v1/scraper/jobs/delete/`.
+
 ## Rulare
 
 ```bash

@@ -8,6 +8,10 @@ employer_tax_code = CIF. Sunt excluse anunțurile expirate (job_expiry_date)
 Repo dedicat deoarece runnerul central ANOFM nu livrează joburile acestei firme
 (GET /v1/scraper/jobs/?cif=43842746 -> 404 la data verificării, 30.11.2026).
 9to5.ro oglindește aceleași oferte din ANOFM, deci nu e sursă separată.
+
+După fiecare rulare cu --upload, joburile publicate anterior din aceeași sursă
+care nu mai apar în listarea curentă sunt șterse prin
+DELETE /v1/scraper/jobs/delete/. Astfel un anunț expirat nu rămâne în peviitor.
 """
 
 import argparse
@@ -15,6 +19,8 @@ import html as H
 import json
 import urllib.request
 from datetime import date, datetime, timezone
+
+import peviitor
 
 CIF = "43842746"
 COMPANY = "PROFI LUNA S.R.L."
@@ -24,6 +30,7 @@ API = SOURCE
 LINK = "https://mediere.anofm.ro/app/module/mediere/job/{}"
 UPLOAD_URL = "https://api.peviitor.ro/v1/scraper/jobs/upload/"
 USER_AGENT = "profi-luna-srl-python-scraper"
+PREFIXES = ("https://mediere.anofm.ro/app/module/mediere/job/",)
 MAX_AGE = 180
 
 
@@ -114,14 +121,27 @@ def main():
         print(f"  - {job['title']} | {job.get('date', '')} | {job['url']}")
     payload = [build_job(job, scraped_at) for job in jobs]
     print(json.dumps(payload, indent=2, ensure_ascii=False))
+    fresh = {job["url"] for job in jobs}
     if do_upload:
         if payload:
             print("Uploading...")
             print(upload(payload))
         else:
             print("No jobs found - nothing to upload.")
+        deleted, failed = peviitor.cleanup_stale(
+            CIF, fresh, PREFIXES, USER_AGENT, verify=True
+        )
+        print(f"Joburi expirate sterse: {len(deleted)}")
+        for url in deleted:
+            print(f"  - {url}")
+        for url, error in failed:
+            print(f"  ! {url}: {error}")
     else:
-        print("DRY RUN - nothing was sent. Run with --upload to send the jobs.")
+        stale, _ = peviitor.cleanup_stale(CIF, fresh, PREFIXES, USER_AGENT,
+                                           dry_run=True, verify=True)
+        print(f"DRY RUN - nothing was sent. Joburi expirate care ar fi sterse: {len(stale)}")
+        for url in stale:
+            print(f"  - {url}")
 
 
 if __name__ == "__main__":

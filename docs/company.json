@@ -9,9 +9,7 @@
   "website": [
     "https://lunacleaning.ro"
   ],
-  "career": [
-    "https://mediere.anofm.ro/app/module/mediere/jobs"
-  ],
+  "career": [],
   "scraperFile": "https://github.com/peviitor-scrapers/profi-luna-srl-python-scraper/actions/workflows/job-seeker-ro-spider.yml",
-  "lastScraped": "2026-12-02T17:32:42Z"
+  "lastScraped": "2026-12-03T15:25:03Z"
 }

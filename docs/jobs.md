@@ -7,9 +7,8 @@
 | CIF | 43842746 |
 | Brand | Luna Cleaning |
 | Website | https://lunacleaning.ro |
-| Career | https://mediere.anofm.ro/app/module/mediere/jobs |
 | Scraperfile | https://github.com/peviitor-scrapers/profi-luna-srl-python-scraper/actions/workflows/job-seeker-ro-spider.yml |
-| LastScraped | 2026-12-02T17:32:42Z |
+| LastScraped | 2026-12-03T15:25:03Z |
 
 ## Joburi (1)
 
@@ -20,4 +19,4 @@
 - **Regim**: on-site
 
 ---
-_Generat la 2026-12-02T17:32:43Z_
+_Generat la 2026-12-03T15:25:04Z_

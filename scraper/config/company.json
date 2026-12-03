@@ -5,6 +5,5 @@
   "status": "activ",
   "location": ["Cluj-Napoca"],
   "website": ["https://lunacleaning.ro"],
-  "career": ["https://mediere.anofm.ro/app/module/mediere/jobs"],
   "scraperFile": "https://github.com/peviitor-scrapers/profi-luna-srl-python-scraper/actions/workflows/job-seeker-ro-spider.yml"
 }
